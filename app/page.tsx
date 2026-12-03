@@ -11,6 +11,7 @@ import { Navigation } from "@/components/navigation"
 import { HeroSection } from "@/components/hero-section"
 import { ProblemSection } from "@/components/problem-section"
 import { WhySection } from "@/components/why-section"
+import { DemoVideoRow } from "@/components/demo-video-row"
 import { ProcessSection } from "@/components/process-section"
 import { CasesSection } from "@/components/cases-section"
 import { ClientsSection } from "@/components/clients-section"
@@ -36,6 +37,7 @@ export default function HomePage() {
       <JsonLd data={homeJsonLd} />
       <Navigation />
       <HeroSection />
+      <DemoVideoRow />
       <ProblemSection />
       <WhySection />
       <ProcessSection />
