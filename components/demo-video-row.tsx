@@ -16,10 +16,8 @@ const videos: Video[] = [
 ]
 
 const scenes: Scene[] = [
-  { v: 0, t: 14, clip: "a1", label: "쇼핑몰 주문" },
-  { v: 0, t: 27.4, clip: "a3", label: "작업지시 생성" },
-  { v: 0, t: 34, clip: "a4", label: "키오스크에 도착" },
-  { v: 0, t: 43.8, clip: "a5", label: "실적 등록" },
+  { v: 0, t: 0, clip: "a0", label: "쇼핑몰 주문이 공장 키오스크까지" },
+  { v: 1, t: 0, clip: "b0", label: "작업지시서를 키오스크로" },
 ]
 
 function Viewer({ start, onClose }: { start: { v: number; t: number }; onClose: () => void }) {
@@ -135,18 +133,18 @@ export function DemoVideoRow() {
         </div>
       </div>
 
-      {/* 장면 카드 4장: 주문 → 작업지시 → 키오스크 → 실적 순서 */}
+      {/* 시연 영상 카드: 영상 하나에 카드 하나 */}
       <div className="mx-auto mt-14 max-w-6xl px-4">
         <ol className="grid grid-cols-2 gap-3 md:flex md:justify-center md:gap-4">
-          {scenes.map((s, n) => {
+          {scenes.map((s) => {
             const v = videos[s.v]
             return (
               <li key={s.clip}>
                 <button
                   type="button"
                   onClick={() => setOpen({ v: s.v, t: s.t })}
-                  aria-label={`${v.title}: ${s.label} 장면부터 보기`}
-                  className="group relative block aspect-[9/16] w-full overflow-hidden rounded-2xl bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:w-60"
+                  aria-label={`${v.title} 영상 보기`}
+                  className="group relative block aspect-[9/16] w-full overflow-hidden rounded-2xl bg-neutral-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:w-72"
                 >
                   {on && !still ? (
                     <video src={`/videos/scenes/${s.clip}.mp4`} poster={`/videos/scenes/${s.clip}.jpg`} muted autoPlay loop playsInline className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
@@ -156,7 +154,7 @@ export function DemoVideoRow() {
                   )}
                   <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/85 via-black/50 to-transparent p-3 pt-10 text-left">
                     <span>
-                      <span className="block text-[12px] font-semibold tabular-nums text-white/70">{n + 1}</span>
+                      <span className="block text-[12px] font-semibold tabular-nums text-white/70">{v.date}</span>
                       <span className="block text-[15px] font-bold leading-snug text-white">{s.label}</span>
                     </span>
                     <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/25 text-white backdrop-blur transition-colors group-hover:bg-white group-hover:text-accent">
