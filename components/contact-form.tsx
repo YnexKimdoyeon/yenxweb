@@ -8,9 +8,10 @@ import { decodePlacement, describePlacement, encodePlacement, placedRows } from 
 
 const KAKAO_URL = "https://open.kakao.com/o/sgQ0uyxi"
 
-// FormSubmit relay → ceo@ynex.kr 로 메일 발송.
-// 최초 1회 제출 시 ceo@ynex.kr 로 활성화 확인 메일이 가며, 링크를 눌러야 이후 메일이 수신됩니다.
-const ENDPOINT = "https://formsubmit.co/ajax/ceo@ynex.kr"
+// Web3Forms relay → ceo@ynex.kr 로 메일 발송 (2026-12-07 FormSubmit 서버 장애로 교체).
+// 접근 키는 web3forms.com 에서 ceo@ynex.kr 로 받은 공개용 키. 브라우저에서만 보낼 수 있다(서버 요청은 막힘).
+const ENDPOINT = "https://api.web3forms.com/submit"
+const ACCESS_KEY = "ab51caee-cdf6-4f01-80f9-8c60d6d118b0"
 
 export function ContactForm({
   subject = "[와이넥스] 현장 방문·견적 신청",
@@ -60,7 +61,8 @@ export function ContactForm({
         headers: { Accept: "application/json" },
         body: new FormData(form),
       })
-      if (!res.ok) throw new Error("failed")
+      const json = await res.json().catch(() => null)
+      if (!res.ok || !json?.success) throw new Error("failed")
       setStatus("success")
       // 현장 방문 신청 폼 제출 성공 = 핵심 전환 (GA4 추천 이벤트명)
       trackEvent("generate_lead", { method })
@@ -103,12 +105,14 @@ export function ContactForm({
       {/* honeypot */}
       <input
         type="text"
-        name="_honey"
+        name="botcheck"
         className="hidden"
         tabIndex={-1}
         autoComplete="off"
       />
-      <input type="hidden" name="_subject" value={`${subject} · ${field}${system ? ` · ${system}` : ""}${kiosk ? " · 3D 구성 첨부" : ""}`} />
+      <input type="hidden" name="access_key" value={ACCESS_KEY} />
+      <input type="hidden" name="from_name" value="와이넥스 홈페이지" />
+      <input type="hidden" name="subject" value={`${subject} · ${field}${system ? ` · ${system}` : ""}${kiosk ? " · 3D 구성 첨부" : ""}`} />
       <input type="hidden" name="문의분야" value={field} />
       {system && <input type="hidden" name="보고있던_시스템" value={system} />}
       {kiosk && (
@@ -145,8 +149,6 @@ export function ContactForm({
           </a>
         </div>
       )}
-      <input type="hidden" name="_template" value="table" />
-      <input type="hidden" name="_captcha" value="false" />
 
       <div className="mb-4">
         <p className="mb-1.5 text-sm font-medium text-foreground">문의 분야</p>

@@ -18,6 +18,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/kiosk" },
 }
 
+// 3D 키오스크 조립 체험 표시 여부 (2026-12-07 사용자 지시로 끔. true 로 바꾸면 버튼과 섹션이 다시 보인다)
+const SHOW_KIOSK_BUILDER = false
+
 // 키오스크 진행 절차 (간단판): 첫 단계 현장 진단은 무료
 const steps = [
   { title: "현장 방문 진단", desc: "개발자가 직접 가서 키오스크가 받을 일과 놓을 자리를 봅니다.", free: true },
@@ -57,9 +60,11 @@ export default function KioskPage() {
                 <Link href="/contact?type=kiosk" className="rounded-xl bg-primary px-6 py-3 font-semibold text-primary-foreground hover:bg-primary/90">
                   무료 현장 상담 신청
                 </Link>
-                <a href="#3d" className="rounded-xl border border-border bg-card px-6 py-3 font-semibold text-foreground hover:border-primary/40">
-                  3D로 조립해 보기
-                </a>
+                {SHOW_KIOSK_BUILDER && (
+                  <a href="#3d" className="rounded-xl border border-border bg-card px-6 py-3 font-semibold text-foreground hover:border-primary/40">
+                    3D로 조립해 보기
+                  </a>
+                )}
               </div>
             </div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -74,6 +79,7 @@ export default function KioskPage() {
         </section>
 
         {/* 1-2. 3D 키오스크 조립 체험: 모듈을 붙이고 눌러 본다 */}
+        {SHOW_KIOSK_BUILDER && (
         <section id="build" className="scroll-mt-24 bg-[#060d24] py-16 lg:py-20">
           <div className="mx-auto max-w-6xl px-4">
             <h2 className="mb-3 text-2xl font-bold leading-snug text-white md:text-3xl">와이넥스 키오스크, 직접 조립해 보세요</h2>
@@ -83,6 +89,7 @@ export default function KioskPage() {
             <KioskBuilder />
           </div>
         </section>
+        )}
 
         {/* 2. 제작 분야 */}
         <section className="py-16 lg:py-20">
